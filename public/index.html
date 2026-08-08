@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Futsal · Court Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">⚽</span>
+        <div>
+          <h1>Futsal</h1>
+          <p>Book your five-a-side pitch</p>
+        </div>
+      </div>
+      <div class="header-status" id="apiStatus" title="API status">
+        <span class="dot"></span> checking…
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Reserve a court</h2>
+        <form id="bookingForm" class="booking-form" novalidate>
+          <label>
+            <span>Court</span>
+            <select id="courtId" name="courtId" required></select>
+          </label>
+          <label>
+            <span>Player / Team</span>
+            <input id="playerName" name="playerName" type="text" placeholder="e.g. Red Dragons" required />
+          </label>
+          <div class="row">
+            <label>
+              <span>Date</span>
+              <input id="date" name="date" type="date" required />
+            </label>
+            <label>
+              <span>Start time</span>
+              <input id="startTime" name="startTime" type="time" step="900" required />
+            </label>
+            <label>
+              <span>Hours</span>
+              <input id="durationHours" name="durationHours" type="number" min="0.5" max="6" step="0.5" value="1" required />
+            </label>
+          </div>
+          <button type="submit" id="submitBtn">Book court</button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Upcoming bookings</h2>
+          <label class="filter">
+            <span>Filter by date</span>
+            <input id="filterDate" type="date" />
+          </label>
+        </div>
+        <ul id="bookingsList" class="bookings"></ul>
+        <p id="bookingsEmpty" class="empty hidden">No bookings yet — reserve the first slot!</p>
+      </section>
+    </main>
+
+    <template id="bookingItemTemplate">
+      <li class="booking">
+        <div class="booking-main">
+          <span class="court-name"></span>
+          <span class="badge surface"></span>
+        </div>
+        <div class="booking-meta">
+          <span class="player"></span>
+          <span class="when"></span>
+          <span class="price"></span>
+        </div>
+        <button class="cancel" type="button" aria-label="Cancel booking">Cancel</button>
+      </li>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "Futsal",
+  "install": "npm ci",
+  "terminals": [
+    {
+      "name": "server",
+      "command": "npm start"
+    }
+  ],
+  "ports": [3000]
+}
